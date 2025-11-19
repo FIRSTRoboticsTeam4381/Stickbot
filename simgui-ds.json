@@ -1,0 +1,132 @@
+{
+  "Keyboard 2 Settings": {
+    "window": {
+      "visible": true
+    }
+  },
+  "Keyboard 3 Settings": {
+    "window": {
+      "visible": true
+    }
+  },
+  "keyboardJoysticks": [
+    {
+      "axisConfig": [
+        {},
+        {},
+        {
+          "decayRate": 0.0,
+          "incKey": 82,
+          "keyRate": 0.009999999776482582
+        }
+      ],
+      "axisCount": 3,
+      "buttonCount": 4,
+      "buttonKeys": [
+        90,
+        88,
+        67,
+        86
+      ],
+      "povConfig": [
+        {
+          "key0": 328,
+          "key135": 323,
+          "key180": 322,
+          "key225": 321,
+          "key270": 324,
+          "key315": 327,
+          "key45": 329,
+          "key90": 326
+        }
+      ],
+      "povCount": 1
+    },
+    {
+      "axisConfig": [
+        {
+          "decKey": 74,
+          "incKey": 76
+        },
+        {
+          "decKey": 73,
+          "incKey": 75
+        }
+      ],
+      "axisCount": 2,
+      "buttonCount": 4,
+      "buttonKeys": [
+        77,
+        44,
+        -1,
+        -1
+      ],
+      "povCount": 0
+    },
+    {
+      "axisConfig": [
+        {
+          "decKey": 262,
+          "incKey": 263
+        },
+        {
+          "decKey": 265,
+          "incKey": 264
+        },
+        {
+          "decKey": 47,
+          "incKey": 39
+        },
+        {
+          "decKey": 59,
+          "incKey": 46
+        }
+      ],
+      "axisCount": 4,
+      "buttonCount": 12,
+      "buttonKeys": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        48,
+        45,
+        61,
+        -1
+      ],
+      "povCount": 0
+    },
+    {
+      "axisConfig": [
+        {
+          "decKey": 83,
+          "incKey": 87
+        },
+        {
+          "decKey": 68,
+          "incKey": 65
+        },
+        {},
+        {},
+        {
+          "decKey": 69,
+          "incKey": 81
+        }
+      ],
+      "axisCount": 5,
+      "buttonCount": 0,
+      "povCount": 0
+    }
+  ],
+  "robotJoysticks": [
+    {},
+    {
+      "guid": "Keyboard2"
+    }
+  ]
+}
