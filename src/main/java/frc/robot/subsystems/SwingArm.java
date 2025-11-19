@@ -4,27 +4,21 @@
 
 package frc.robot.subsystems;
 
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 import java.util.function.Supplier;
 
-import com.pathplanner.lib.config.RobotConfig;
-import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.sim.SparkFlexSim;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
-
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.simulation.BatterySim;
-import edu.wpi.first.wpilibj.simulation.ElevatorSim;
 import edu.wpi.first.wpilibj.simulation.RoboRioSim;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -34,7 +28,6 @@ import edu.wpi.first.wpilibj2.command.RepeatCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.RobotContainer;
 import frc.robot.commands.SparkPosition;
-import frc.robot.commands.SparkPositionProfiled;
 
 
 @Logged
@@ -48,21 +41,16 @@ public class SwingArm extends SubsystemBase
   public RelativeEncoder angle;
   public double curAng;
 
-  private Extender extender;
-
   private SparkFlexSim simArmController;
   private SingleJointedArmSim armPhysics;
 
   /** This is the ground intake **/
-  public SwingArm(Extender extender)
+  public SwingArm()
   {
     rotate1 = new SparkFlex(52, MotorType.kBrushless);
     rotate2 = new SparkFlex(53, MotorType.kBrushless);
     
     angle = rotate1.getEncoder();
-    
-
-    this.extender=extender;
     
 
     SparkMaxConfig rotateConfig1 = new SparkMaxConfig();
@@ -130,68 +118,6 @@ public class SwingArm extends SubsystemBase
   {
     return new SparkPosition(rotate1, angle, 5, this).withName("Rotating to " + angle); // TODO arbitrary feedforward will need to be included
   }
-  
-
-  public Command l1() 
-  {
-    return goToAngle(90).withName("Level 1");
-  }
-
-  public Command l2() 
-  {
-    return goToAngle(-90).withName("Level 2");
-  }
-
-  public Command l3() 
-  {
-    return goToAngle(45).withName("Level 3");
-  }
-
-  public Command l4() 
-  {
-    return goToAngle(135).withName("Level 4");
-  }
-
-  public Command algael2() 
-  {
-    return goToAngle(90).withName("Algae Level 2");
-  }
-
-  public Command algael3() 
-  {
-    return goToAngle(-90).withName("Algae Level 3");
-  }
-
-
-  public Command coralStation() 
-  {
-    return goToAngle(45).withName("Coral Station");
-  }
-  public Command coralStationL1() 
-  {
-    return goToAngle(-45).withName("Coral Station L1");
-  }
-
-  public Command hang() {
-    return goToAngle(60).withName("Hang");
-  }
-
-  public Command processor()
-  {
-    return goToAngle(135).withName("Processor");
-  }
-
-  public Command groundPickup() {
-    return goToAngle(170).withName("Ground Pickup");
-  }
-
-  public Command barge() {
-    return goToAngle(0).withName("Barge");
-  }
-
-  public Command algaeHold() {
-    return goToAngle(20).withName("Algae Hold");
-  }
 
   public Command swing(Supplier<Double> joystickValue) 
   {
@@ -204,12 +130,8 @@ public class SwingArm extends SubsystemBase
       new InstantCommand(() -> rotate1.set(0), this));
   }
 
-  public Command zero() 
-  {
-    return goToAngle(0).withName("Zero");
-  }
-
  
+  // TODO write some commands!
   
 
    @Override

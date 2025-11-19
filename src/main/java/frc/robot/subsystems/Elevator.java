@@ -99,59 +99,9 @@ public class Elevator extends SubsystemBase
   } 
 
 
-  // preset position commands:
-  public Command l1() 
-  {
-    return elevatorTo(0).withName("Level 1");
-  }
-  public Command l2() 
-  {
-    return elevatorTo(0).withName("Level 2");
-  }
-  public Command l3() 
-  {
-    return elevatorTo(20.4).withName("Level 3");
-  }
-  public Command l4() 
-  {
-    return elevatorTo(51.5).withName("Level 4");
-  }
-
+  // TODO Put some commands here!
   
-
-  
-  public Command coralStation()
-  {
-    return elevatorTo(0).withName("Coral Station");
-  }
-  
-  
-  public Command hang() {
-    return elevatorTo(0).withName("Hang");
-  }
-  public Command processor() {
-    return elevatorTo(33).withName("Processor");
-  }
-  public Command up() {
-    return elevatorTo(50).withName("Processor");
-  }
-
-  public Command groundPickup() {
-    return elevatorTo(11).withName("Ground Pickup");
-  }
-
-  public Command barge() {
-    return elevatorTo(51.5).withName("Barge");
-  }
-  public Command algaeHold() {
-    return elevatorTo(0).withName("Algae Hold");
-  }
-
-  
-  public Command zero() {
-    return elevatorTo(0).withName("Zeroing");
-  }
-
+ 
   @Override 
   public void periodic() 
   {

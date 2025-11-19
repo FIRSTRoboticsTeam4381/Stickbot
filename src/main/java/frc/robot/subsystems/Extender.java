@@ -10,7 +10,6 @@ import com.revrobotics.sim.SparkFlexSim;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.pathplanner.lib.config.RobotConfig;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkFlexConfig;
@@ -107,66 +106,11 @@ public class Extender extends SubsystemBase
   }
 
 
-  // GO TO command
-  public Command extendTo(double distance) 
-  {
-    return new SparkPosition(extend1, distance, 1.0, this);
-  } 
-
-
-  // preset reef position commands:
-  public Command l1()
-  {
-    return extendTo(0).withName("Level 1");
-  }
-  public Command l2()
-  {
-    return extendTo(0).withName("Level 2");
-  }
-  public Command l3()
-  {
-    return extendTo(0).withName("Level 3");
-  }
-  public Command l4()
-  {
-    return extendTo(0).withName("Level 4");
-  }
-
   
-  
-  public Command coralStation()
-  {
-    return extendTo(0).withName("Coral Station");
-  }
-
-  public Command hang() {
-    return extendTo(0).withName("Hang");
-  }
-  
-  public Command processor()
-  {
-    return extendTo(0).withName("Processor");
-  }
-
-  public Command barge() 
-  {
-    return extendTo(90.6).withName("Barge");
-  }
+  // TODO write some commands
 
 
-  public Command groundPickup()
- {
-    return extendTo(0).withName("Ground Pickup");
- }  
 
-  public Command algaeHold() {
-    return extendTo(0).withName("Algae Hold");
-  }
-
-  public Command zero() 
-  {
-    return extendTo(0).withName("Zero");
-  }
 
   @Override
   public void periodic() 

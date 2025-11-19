@@ -10,13 +10,11 @@ import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.sim.SparkFlexSim;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.ClosedLoopConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import edu.wpi.first.epilogue.Logged;
@@ -46,8 +44,6 @@ public class Wrist extends SubsystemBase
     public ClosedLoopConfig wristCLC;
 
     public double value;
-
-    private double initialPos;
 
     private SparkFlexSim simArmController;
   private SingleJointedArmSim armPhysics;
@@ -80,15 +76,6 @@ public class Wrist extends SubsystemBase
       .outputRange(-1,1);
 
     wrist1.configure(wrist1Config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-
-    
-    
-    
-    
-    
-
-    initialPos = wrist1.getAbsoluteEncoder().getPosition();
-    initialPos = wrist1.getEncoder().getPosition();
 
 
     this.setDefaultCommand( // Stop motor I think
@@ -135,93 +122,9 @@ public class Wrist extends SubsystemBase
   {
     return new SparkPosition(wrist1, position, 5, this).withName("Wrist to" + position); // Will add positions later // TODO arbitrary feedforward will need to be included
   }
-  public void setPositionReference(double angle)
-  {
-    wrist1.getClosedLoopController().setReference(angle, ControlType.kPosition); // TODO arbitrary feedforward will need to be included
-  }
 
 
-  // Level commands
-  public Command l1() 
-  {
-    return wristPosition(45).withName("Level 1"); 
-  }
-  public Command l2() 
-  {
-    return wristPosition(-45).withName("Level 2");
-  }
-  public Command l3() 
-  {
-    return wristPosition(0).withName("Level 3");
-  }
-  public Command l4() 
-  {
-    return wristPosition(-90).withName("Level 4");
-  }
-
-  public Command algael2() 
-  {
-    return wristPosition(90).withName("Algae Level 2");
-  }
-  public Command algael3() 
-  {
-    return wristPosition(170).withName("Algae Level 3");
-  }
-
-  public Command coralStation() 
-  {
-    return wristPosition(-170).withName("Wrist Coral Station");
-  }
-  public Command coralStationL1() 
-  {
-    return wristPosition(45).withName("Wrist Coral Station L1");
-  }
-  
-  public Command hang() {
-    return wristPosition(0).withName("Hang");
-  }
-
-  public Command processor() 
-  {
-    return wristPosition(45).withName("Processor Scoring");
-  }
-  public Command preprocessor() 
-  {
-    return wristPosition(30).withName("Preprocessor");
-  }
-
-  public Command bargeCommand() 
-  {
-    return wristPosition(60).withName("Barge Scoring");
-  }
-  
-  public Command algaeHold() {
-    return wristPosition(-30).withName("Algae Hold");
-  }
-
-
-  
-  public Command groundPickup() 
-  {
-    return wristPosition(90).withName("Wrist Ground Pickup"); // Will need to change #s
-  }
-  public Command barge() 
-  {
-    return wristPosition(-90).withName("Barge"); // Will need to change #s
-  }
-
-  public Command bargeR() 
-  {
-    return wristPosition(90).withName("BargeR"); // Will need to change #s
-  }
-  
-
-  public Command zero() 
-  {
-    return wristPosition(0).withName("Zero");
-  }
-  // WILL NEED TO PROGRAM TO MAKE THE WRIST PARALLEL WITH GROUND(?)UNTIL IT IS INTO THE FINAL POSITION TO SCORE
-
+  // TODO commands go here!
 
   
   @Override

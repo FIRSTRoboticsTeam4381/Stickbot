@@ -49,7 +49,7 @@ public class RobotContainer
   public final Swerve swerve = new Swerve();
   public final Intake intake = new Intake();
   public final Extender extender = new Extender();
-  public final SwingArm swingArm = new SwingArm(extender);
+  public final SwingArm swingArm = new SwingArm();
   public final Wrist wrist = new Wrist();
   public final Elevator elevator = new Elevator();
   public final AdvancedCommands aCommands;
@@ -78,27 +78,6 @@ public class RobotContainer
     NamedCommands.registerCommand("Algae In", intake.algaeIntake());
     NamedCommands.registerCommand("Algae Out", intake.algaeEject());
     NamedCommands.registerCommand("Hold", intake.holdAlgae());
-    NamedCommands.registerCommand("Up", wrist.algaeHold());
-    
-    NamedCommands.registerCommand("Algae Intake/Outtake On", aCommands.algaeInOrOut());
-    NamedCommands.registerCommand("Coral Station", aCommands.coralStation());
-    NamedCommands.registerCommand("Barge", aCommands.barge());
-
-    NamedCommands.registerCommand("BargeR", aCommands.bargeR());
-    
-    NamedCommands.registerCommand("L1", aCommands.l1());
-    NamedCommands.registerCommand("L2", aCommands.l2());
-    NamedCommands.registerCommand("L3", aCommands.l3());
-    NamedCommands.registerCommand("L4", aCommands.l4A());
-
-    NamedCommands.registerCommand("AlgaeL2", aCommands.algael2());
-    NamedCommands.registerCommand("AlgaeL3", aCommands.algael3());
-    
-
-    NamedCommands.registerCommand("Level", aCommands.l4()); // Auto Chooser Level // Currently L4L because level is not fully functioning
-
-    NamedCommands.registerCommand("Zero", aCommands.zeroEverything());
-
 
 
     // Set up autonomous picker
@@ -122,30 +101,6 @@ public class RobotContainer
             driver.leftBumper()::getAsBoolean/*,
             driver.b()::getAsBoolean*/));
 
-      specialGenericHID.button(7).and(() -> mode).onTrue(aCommands.groundPickup());
-      //specialist.a().and(() -> !mode).onTrue(aCommands.coralStationL1()); 
-      specialGenericHID.button(8).onTrue(aCommands.coralStation());
-      specialGenericHID.button(9).onTrue(aCommands.hang());
-      specialGenericHID.button(10).onTrue(aCommands.groundPickup());
-      specialGenericHID.button(11).onTrue(aCommands.algaeInOrOut());
-      specialGenericHID.button(12).onTrue(aCommands.bargeR());
-      specialGenericHID.button(13).onTrue(aCommands.processor());
-      
-      specialGenericHID.button(2).onTrue(aCommands.l4());
-      specialGenericHID.button(3).onTrue(aCommands.l3());
-      specialGenericHID.button(4).onTrue(aCommands.l2());
-      specialGenericHID.button(5).onTrue(aCommands.l1()); 
-
-      // dunnno intake thing
-      //specialGenericHID.button(2).and(new Trigger(intake.hasAlgae)).whileTrue(intake.coralIntake());
-
-      specialGenericHID.button(6).onTrue(aCommands.algael3());
-      specialGenericHID.button(7).onTrue(aCommands.algael2());
-      
-      
-      specialGenericHID.button(1).and(()->(swingArm.angle.getPosition() < 0.2)).onTrue(aCommands.proZeroEverything());
-      specialGenericHID.button(1).and(()->(swingArm.angle.getPosition() > 0.2)).onTrue(aCommands.zeroEverything());
-
       //elevator joystick controls
       elevator.setDefaultCommand(elevator.nothing());
 
@@ -158,6 +113,7 @@ public class RobotContainer
       //extend joystick
       extender.setDefaultCommand(extender.nothing());
 
+      // Override control when a joystick is used
       specialGenericHID.axisGreaterThan(0, Constants.boardStickDeadband).or(specialGenericHID.axisLessThan(0, -Constants.boardStickDeadband)).or(specialGenericHID.axisGreaterThan(1, Constants.boardStickDeadband)).or(specialGenericHID.axisLessThan(1, -Constants.boardStickDeadband)).or(specialGenericHID.axisGreaterThan(2, Constants.boardStickDeadband)).or(specialGenericHID.axisLessThan(2, -Constants.boardStickDeadband)).or(specialGenericHID.axisGreaterThan(3, Constants.boardStickDeadband)).or(specialGenericHID.axisLessThan(3, -Constants.boardStickDeadband)).whileTrue(
         new ParallelCommandGroup(
           elevator.joystickCtrl(interpolateJoystick(() ->specialGenericHID.getRawAxis(0), Constants.stickDeadband)),
@@ -166,6 +122,9 @@ public class RobotContainer
           extender.extend(interpolateJoystick(() ->specialGenericHID.getRawAxis(3), Constants.stickDeadband))
         ));
 
+
+      // TODO Bind Commands to buttons
+      // For example: specialGenericHID.button(1).onTrue(extender.doThing());
      
     }
 
